@@ -41,7 +41,8 @@ windows = platform.system().lower().startswith('windows')
 if PY2 and windows:
     requirements.append('PyYAML>=3.10')
 else:
-    requirements.append('ruamel.yaml>=0.10.12')
+    # Pin to older version compatible with Python 3.5 (ruamel.yaml 0.16+ uses f-strings, requires Python 3.6+)
+    requirements.append('ruamel.yaml>=0.10.12,<0.16')
 
 long_description = readme + '\n\n' + history
 
